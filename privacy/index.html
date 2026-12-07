@@ -49,7 +49,7 @@
         <div class="legal-prose">
           <span class="section-eyebrow">Legal &amp; Compliance</span>
           <h1 id="main-title" tabindex="-1" style="font-family:var(--font-serif); font-size:clamp(1.85rem,3.5vw,2.4rem); margin:0 0 12px;">Privacy Policy</h1>
-          <p><strong>Last Updated:</strong> October 2026</p>
+          <p><strong>Last Updated:</strong> December 2026</p>
 
           <nav class="legal-toc" aria-label="Privacy Policy table of contents">
             <p class="legal-toc-title">Contents</p>
@@ -57,6 +57,8 @@
               <li><a href="#privacy-collect">1. Information We Collect</a></li>
               <li><a href="#privacy-use">2. How We Use Your Data</a></li>
               <li><a href="#privacy-storage">3. Data Storage &amp; Security</a></li>
+              <li><a href="#privacy-retention">4. Data Retention &amp; Deletion</a></li>
+              <li><a href="#privacy-contact">5. Contact Us</a></li>
             </ol>
           </nav>
 
@@ -81,6 +83,18 @@
 
           <h2 id="privacy-storage" style="font-size:1.25rem; margin-top:24px;">3. Data Storage &amp; Security</h2>
           <p>Your account and progress records are transmitted over encrypted connections (HTTPS/TLS) and stored securely in Google Cloud Firestore.</p>
+
+          <h2 id="privacy-retention" style="font-size:1.25rem; margin-top:24px;">4. Data Retention &amp; Deletion</h2>
+          <p>We retain your personal and wellness data only for as long as necessary to provide the BetaNatura companion service and maintain your active account:</p>
+          <ul>
+            <li><strong>Account Information &amp; Daily Ritual Logs:</strong> Your account profile (first name, email address, authentication UID), reminder preferences, and daily capsule, water, step, and weight logs are retained in Google Cloud Firestore and local device storage only for the duration that your BetaNatura account remains active.</li>
+            <li><strong>Health Data (Apple HealthKit &amp; Google Health Connect):</strong> Step counts and morning weight readings synced with your permission are stored only within your active account's daily progress records so your 30-day progress charts remain accurate across sessions. If you disable the integration under <strong>Account &rarr; Integrations</strong>, BetaNatura immediately stops reading new health data.</li>
+            <li><strong>Diagnostics &amp; Crash Telemetry:</strong> Anonymous crash reports and stability diagnostics collected via Firebase Crashlytics and AppMetrica are retained for up to 90 days (or according to the provider's standard rolling retention window) to diagnose technical issues and are not linked to personal health profiles after account deletion.</li>
+            <li><strong>Account Deletion &amp; Erasure Timeline:</strong> You may delete your account and all associated data at any time. Using the in-app <strong>Account &rarr; Delete Account &rarr; Delete Forever</strong> option permanently and immediately erases your Firebase Authentication account, user profile (<code>users/{uid}</code>), settings (<code>settings/{uid}</code>), all daily logs (<code>days/{uid}/log/*</code>), and local cached data. If you submit a deletion request via our <a href="/delete-account/">Account Deletion page</a> or by emailing <a href="mailto:info@betanatura.com" data-config-email="text">info@betanatura.com</a>, all associated account and log data is permanently deleted within 24 hours (and no later than 30 days in automated infrastructure backups). We do not retain personal or health data after account deletion, except where limited retention is strictly required by applicable law.</li>
+          </ul>
+
+          <h2 id="privacy-contact" style="font-size:1.25rem; margin-top:24px;">5. Contact Us</h2>
+          <p>If you have any questions about this Privacy Policy or our data retention and deletion practices, please contact Demiroz LLC at <a href="mailto:info@betanatura.com" data-config-email="text">info@betanatura.com</a>.</p>
         </div>
       </div>
     </section>
