@@ -9,6 +9,7 @@
 // 5. No phrases that imply FDA approval or disease claims (owner decision 21 Dec 2026).
 // 6. sitemap.xml URLs and og/canonical betanatura.app URLs resolve to files.
 // 7. Duplicate ids within a page.
+// 8. Mangled text: entity names without "&", text glued after </li>.
 
 import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
 import { join, dirname, relative, posix } from "node:path";
@@ -75,6 +76,14 @@ for (const page of pages) {
     if (seen.has(id)) err(page, `duplicate id "${id}"`);
     seen.add(id);
   }
+
+  // 8. mangled text from a bad search/replace: an entity name without its "&"
+  //    (e.g. "ldquo;") or text glued right after a closing </li> on the same line.
+  text.split("\n").forEach((line, i) => {
+    const bare = line.match(/(?<![&\w#])(ldquo|rdquo|lsquo|rsquo|amp|nbsp|mdash|ndash|quot|hellip);/);
+    if (bare) err(page, `line ${i + 1}: entity "${bare[0]}" is missing its "&"`);
+    if (/<\/li>[^<\s]/.test(line)) err(page, `line ${i + 1}: text after </li> (broken list item)`);
+  });
 
   // 1 + 2. links
   const refs = [];
