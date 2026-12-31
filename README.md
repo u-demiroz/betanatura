@@ -28,6 +28,7 @@ docs/
 │   ├── favicon.svg             # Vector favicon
 │   ├── favicon-32x32.png       # 32x32 PNG favicon fallback
 │   ├── apple-touch-icon.png    # 180x180 Apple touch icon
+│   ├── og-image.jpg            # 1200x630 Open Graph / Twitter preview used by the pages (<100 KB)
 │   ├── og-image.webp           # 1200x630 Open Graph / Twitter preview (WebP)
 │   ├── og-image.png            # 1200x630 Open Graph / Twitter preview (PNG fallback)
 │   ├── app-today.webp          # 1170x2532 Today screen mockup (WebP, <40 KB)
