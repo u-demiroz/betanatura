@@ -90,6 +90,9 @@ for (const page of pages) {
   for (const m of text.matchAll(/\s(href|src)="([^"]*)"/g)) refs.push(m[2]);
   for (const m of text.matchAll(/\ssrcset="([^"]*)"/g))
     for (const part of m[1].split(",")) refs.push(part.trim().split(/\s+/)[0]);
+  // Share-preview images and og:url live in content="..." with an absolute URL.
+  for (const m of text.matchAll(/<meta (?:property|name)="(?:og:image|og:url|twitter:image)" content="([^"]*)"/g))
+    refs.push(m[1]);
   for (const ref of refs) {
     if (!ref || /^(mailto:|tel:|javascript:|data:)/i.test(ref)) continue;
     let local = ref;
